@@ -25,12 +25,22 @@
 
         <Expander Grid.Row="1" Grid.Column="0" IsExpanded="True" ExpandDirection="Right">
             <GroupBox Header="算子库" Margin="8">
-                <Grid />
+                <StackPanel Margin="6">
+                    <TextBlock Text="基础" FontWeight="Bold" Margin="0,0,0,6" />
+                    <ListBox x:Name="OperatorToolboxList" PreviewMouseMove="OperatorToolboxList_PreviewMouseMove">
+                        <ListBoxItem Content="图像读取" />
+                        <ListBoxItem Content="图像显示" />
+                    </ListBox>
+                </StackPanel>
             </GroupBox>
         </Expander>
 
-        <GroupBox Grid.Row="1" Grid.Column="1" Header="流程画布" Margin="8" Background="#FFF2F2F2">
-            <Grid />
+        <GroupBox Grid.Row="1" Grid.Column="1" Header="流程画布" Margin="8">
+            <Canvas x:Name="FlowCanvas"
+                    Background="#FFF2F2F2"
+                    AllowDrop="True"
+                    Drop="FlowCanvas_Drop"
+                    DragOver="FlowCanvas_DragOver" />
         </GroupBox>
 
         <Grid Grid.Row="1" Grid.Column="2" Margin="8">

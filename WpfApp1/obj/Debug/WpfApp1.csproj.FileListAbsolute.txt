@@ -83,8 +83,10 @@ D:\my_wpf\wpf_vision\WpfApp1\bin\Debug\System.Threading.Tasks.Extensions.xml
 D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\WpfApp1.csproj.AssemblyReference.cache
 D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\WpfApp1.exe.config
 D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\MainWindow.baml
+D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\Controls\OperatorNode.baml
 D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\App.baml
 D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\MainWindow.g.cs
+D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\Controls\OperatorNode.g.cs
 D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\App.g.cs
 D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\WpfApp1_Content.g.cs
 D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\WpfApp1_MarkupCompile.cache
