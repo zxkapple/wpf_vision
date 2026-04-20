@@ -37,7 +37,6 @@ D:\self\WpfApp1_solution\WpfApp1\obj\Debug\MainWindow.g.cs
 D:\self\WpfApp1_solution\WpfApp1\obj\Debug\App.g.cs
 D:\self\WpfApp1_solution\WpfApp1\obj\Debug\WpfApp1_Content.g.cs
 D:\self\WpfApp1_solution\WpfApp1\obj\Debug\WpfApp1_MarkupCompile.cache
-D:\self\WpfApp1_solution\WpfApp1\obj\Debug\WpfApp1_MarkupCompile.lref
 D:\self\WpfApp1_solution\WpfApp1\obj\Debug\MainWindow.baml
 D:\self\WpfApp1_solution\WpfApp1\obj\Debug\WpfApp1.g.resources
 D:\self\WpfApp1_solution\WpfApp1\obj\Debug\WpfApp1.Properties.Resources.resources
@@ -47,3 +46,4 @@ D:\self\WpfApp1_solution\WpfApp1\obj\Debug\WpfApp1.csproj.CoreCompileInputs.cach
 D:\self\WpfApp1_solution\WpfApp1\obj\Debug\WpfApp1.csproj.Up2Date
 D:\self\WpfApp1_solution\WpfApp1\obj\Debug\WpfApp1.exe
 D:\self\WpfApp1_solution\WpfApp1\obj\Debug\WpfApp1.pdb
+D:\self\WpfApp1_solution\WpfApp1\obj\Debug\WpfApp1.exe.config
