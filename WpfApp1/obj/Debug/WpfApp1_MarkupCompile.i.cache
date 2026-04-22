@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-D:\self\WpfApp1_solution\WpfApp1\obj\Debug\
+D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\
 WpfApp1
 none
 false
 DEBUG;TRACE
-D:\self\WpfApp1_solution\WpfApp1\App.xaml
-1219584333
-2-1863339005
-6-793535042
-31-712164247
-MainWindow.xaml;
+D:\my_wpf\wpf_vision\WpfApp1\App.xaml
+2825561385
+21916354721
+111232775647
+311864467025
+MainWindow.xaml;Controls\OperatorNode.xaml;
 
-True
+False
 

@@ -123,6 +123,7 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Engines\ProcessEngine.cs" />
     <Compile Include="Models\Connection.cs" />
     <Compile Include="Models\OperatorBase.cs" />
     <Compile Include="ViewModels\MainViewModel.cs" />
