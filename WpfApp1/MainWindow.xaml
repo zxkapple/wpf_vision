@@ -19,7 +19,7 @@
             <Button Content="新建" Width="72" Margin="0,0,8,0" />
             <Button Content="打开" Width="72" Margin="0,0,8,0" />
             <Button Content="保存" Width="72" Margin="0,0,8,0" />
-            <Button Content="运行" Width="72" Margin="0,0,8,0" />
+            <Button Content="运行" Width="72" Margin="0,0,8,0" Command="{Binding RunCommand}" />
             <Button Content="停止" Width="72" />
         </StackPanel>
 
