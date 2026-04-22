@@ -24,7 +24,8 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <ItemsControl Grid.Column="0"
+                <ItemsControl x:Name="InputPortsControl"
+                              Grid.Column="0"
                               VerticalAlignment="Center"
                               ItemsSource="{Binding Data.Inputs, RelativeSource={RelativeSource AncestorType=UserControl}}">
                     <ItemsControl.ItemsPanel>
@@ -34,12 +35,17 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Ellipse Width="10" Height="10" Fill="Red" Margin="0,2" />
+                            <Ellipse Width="10"
+                                     Height="10"
+                                     Fill="Red"
+                                     Margin="0,2"
+                                     PreviewMouseLeftButtonDown="InputPortEllipse_PreviewMouseLeftButtonDown" />
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
-                <ItemsControl Grid.Column="2"
+                <ItemsControl x:Name="OutputPortsControl"
+                              Grid.Column="2"
                               VerticalAlignment="Center"
                               ItemsSource="{Binding Data.Outputs, RelativeSource={RelativeSource AncestorType=UserControl}}">
                     <ItemsControl.ItemsPanel>
@@ -49,7 +55,11 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Ellipse Width="10" Height="10" Fill="Green" Margin="0,2" />
+                            <Ellipse Width="10"
+                                     Height="10"
+                                     Fill="Green"
+                                     Margin="0,2"
+                                     PreviewMouseLeftButtonDown="OutputPortEllipse_PreviewMouseLeftButtonDown" />
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>

@@ -40,7 +40,8 @@
                     Background="#FFF2F2F2"
                     AllowDrop="True"
                     Drop="FlowCanvas_Drop"
-                    DragOver="FlowCanvas_DragOver" />
+                    DragOver="FlowCanvas_DragOver"
+                    MouseMove="FlowCanvas_MouseMove" />
         </GroupBox>
 
         <Grid Grid.Row="1" Grid.Column="2" Margin="8">
