@@ -333,6 +333,11 @@ namespace WpfApp1
                 return new ImageShowOperator();
             }
 
+            if (string.Equals(operatorName, "ROI裁剪", StringComparison.Ordinal))
+            {
+                return new ROIOperator();
+            }
+
             CanvasOperator op = new CanvasOperator
             {
                 Name = operatorName,

@@ -138,6 +138,7 @@
     <Compile Include="Models\OperatorBase.cs" />
     <Compile Include="Operators\ImageReadOperator.cs" />
     <Compile Include="Operators\ImageShowOperator.cs" />
+    <Compile Include="Operators\ROIOperator.cs" />
     <Compile Include="ViewModels\MainViewModel.cs" />
   </ItemGroup>
   <ItemGroup>

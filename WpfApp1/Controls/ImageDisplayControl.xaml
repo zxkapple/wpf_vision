@@ -11,19 +11,36 @@
             MouseLeftButtonDown="Viewport_MouseLeftButtonDown"
             MouseMove="Viewport_MouseMove"
             MouseLeftButtonUp="Viewport_MouseLeftButtonUp"
+            MouseRightButtonDown="Viewport_MouseRightButtonDown"
+            MouseRightButtonUp="Viewport_MouseRightButtonUp"
             MouseLeave="Viewport_MouseLeave">
-        <Image x:Name="DisplayImage"
-               Stretch="Uniform"
-               HorizontalAlignment="Center"
-               VerticalAlignment="Center"
-               SnapsToDevicePixels="True"
-               RenderOptions.BitmapScalingMode="HighQuality">
-            <Image.RenderTransform>
-                <TransformGroup>
-                    <ScaleTransform x:Name="ZoomTransform" />
-                    <TranslateTransform x:Name="PanTransform" />
-                </TransformGroup>
-            </Image.RenderTransform>
-        </Image>
+        <Grid>
+            <Image x:Name="DisplayImage"
+                   Stretch="Uniform"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   SnapsToDevicePixels="True"
+                   RenderOptions.BitmapScalingMode="HighQuality">
+                <Image.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform x:Name="ZoomTransform" />
+                        <TranslateTransform x:Name="PanTransform" />
+                    </TransformGroup>
+                </Image.RenderTransform>
+            </Image>
+
+            <Canvas x:Name="RoiOverlay" IsHitTestVisible="False">
+                <Rectangle x:Name="RoiRectangle"
+                           Visibility="Collapsed"
+                           Fill="Transparent"
+                           Stroke="Red"
+                           StrokeThickness="2" />
+
+                <Rectangle x:Name="TopLeftHandle" Visibility="Collapsed" Width="10" Height="10" Fill="White" Stroke="Red" StrokeThickness="2" />
+                <Rectangle x:Name="TopRightHandle" Visibility="Collapsed" Width="10" Height="10" Fill="White" Stroke="Red" StrokeThickness="2" />
+                <Rectangle x:Name="BottomLeftHandle" Visibility="Collapsed" Width="10" Height="10" Fill="White" Stroke="Red" StrokeThickness="2" />
+                <Rectangle x:Name="BottomRightHandle" Visibility="Collapsed" Width="10" Height="10" Fill="White" Stroke="Red" StrokeThickness="2" />
+            </Canvas>
+        </Grid>
     </Border>
 </UserControl>

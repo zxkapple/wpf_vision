@@ -32,6 +32,7 @@
                     <TextBlock Text="基础" FontWeight="Bold" Margin="0,0,0,6" />
                     <ListBox x:Name="OperatorToolboxList" PreviewMouseMove="OperatorToolboxList_PreviewMouseMove">
                         <ListBoxItem Content="图像读取" />
+                        <ListBoxItem Content="ROI裁剪" />
                         <ListBoxItem Content="图像显示" />
                     </ListBox>
                 </StackPanel>
@@ -81,6 +82,32 @@
                                 </DataTemplate>
                                 <DataTemplate DataType="{x:Type operators:ImageShowOperator}">
                                     <TextBlock Text="图像显示算子无可配置参数。" />
+                                </DataTemplate>
+                                <DataTemplate DataType="{x:Type operators:ROIOperator}">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="60" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Text="X" />
+                                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding X, UpdateSourceTrigger=PropertyChanged}" />
+
+                                        <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,6,0,0" Text="Y" />
+                                        <TextBox Grid.Row="1" Grid.Column="1" Margin="0,6,0,0" Text="{Binding Y, UpdateSourceTrigger=PropertyChanged}" />
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="0,6,0,0" Text="Width" />
+                                        <TextBox Grid.Row="2" Grid.Column="1" Margin="0,6,0,0" Text="{Binding Width, UpdateSourceTrigger=PropertyChanged}" />
+
+                                        <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="0,6,0,0" Text="Height" />
+                                        <TextBox Grid.Row="3" Grid.Column="1" Margin="0,6,0,0" Text="{Binding Height, UpdateSourceTrigger=PropertyChanged}" />
+                                    </Grid>
                                 </DataTemplate>
                                 <DataTemplate DataType="{x:Type models:OperatorBase}">
                                     <TextBlock Text="当前算子无可配置参数。" />
