@@ -32,6 +32,26 @@ namespace WpfApp1
             InitializeComponent();
             _viewModel = new MainViewModel();
             DataContext = _viewModel;
+            ImageViewer.RoiCommitted += ImageViewer_RoiCommitted;
+        }
+
+        private void ImageViewer_RoiCommitted(object sender, RoiCommittedEventArgs e)
+        {
+            if (!(_viewModel.SelectedOperator is ROIOperator roiOperator))
+            {
+                return;
+            }
+
+            Rect roi = e.Roi;
+            if (roi.IsEmpty || roi.Width <= 0 || roi.Height <= 0)
+            {
+                return;
+            }
+
+            roiOperator.X = Math.Max(0, (int)Math.Round(roi.X));
+            roiOperator.Y = Math.Max(0, (int)Math.Round(roi.Y));
+            roiOperator.Width = Math.Max(1, (int)Math.Round(roi.Width));
+            roiOperator.Height = Math.Max(1, (int)Math.Round(roi.Height));
         }
 
         private void OperatorToolboxList_PreviewMouseMove(object sender, MouseEventArgs e)
@@ -141,6 +161,21 @@ namespace WpfApp1
             {
                 imageReadOperator.FilePath = dialog.FileName;
             }
+        }
+
+        private void ClearRoiButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (!(_viewModel.SelectedOperator is ROIOperator roiOperator))
+            {
+                return;
+            }
+
+            roiOperator.X = 0;
+            roiOperator.Y = 0;
+            roiOperator.Width = 0;
+            roiOperator.Height = 0;
+
+            ImageViewer.CurrentROI = Rect.Empty;
         }
 
         private void FlowCanvas_MouseMove(object sender, MouseEventArgs e)

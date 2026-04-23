@@ -90,6 +90,7 @@
                                             <RowDefinition Height="Auto" />
                                             <RowDefinition Height="Auto" />
                                             <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
                                         </Grid.RowDefinitions>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="60" />
@@ -107,6 +108,14 @@
 
                                         <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="0,6,0,0" Text="Height" />
                                         <TextBox Grid.Row="3" Grid.Column="1" Margin="0,6,0,0" Text="{Binding Height, UpdateSourceTrigger=PropertyChanged}" />
+
+                                        <Button Grid.Row="4"
+                                                Grid.Column="1"
+                                                Margin="0,10,0,0"
+                                                Padding="10,2"
+                                                HorizontalAlignment="Left"
+                                                Content="清除ROI（直通）"
+                                                Click="ClearRoiButton_Click" />
                                     </Grid>
                                 </DataTemplate>
                                 <DataTemplate DataType="{x:Type models:OperatorBase}">

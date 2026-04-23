@@ -8,6 +8,16 @@ using System.Windows.Shapes;
 
 namespace VisionMasterLite.Controls
 {
+    public sealed class RoiCommittedEventArgs : EventArgs
+    {
+        public Rect Roi { get; }
+
+        public RoiCommittedEventArgs(Rect roi)
+        {
+            Roi = roi;
+        }
+    }
+
     public partial class ImageDisplayControl : UserControl, INotifyPropertyChanged
     {
         private const double ZoomStep = 1.1;
@@ -23,6 +33,7 @@ namespace VisionMasterLite.Controls
         private Point _roiAnchorPoint;
         private Rect _roiBeforeDrag = Rect.Empty;
         private Rect _activeRoi = Rect.Empty;
+        private bool _isRoiEditing;
 
         public static readonly DependencyProperty SourceProperty =
             DependencyProperty.Register(
@@ -46,6 +57,7 @@ namespace VisionMasterLite.Controls
                 new FrameworkPropertyMetadata(Rect.Empty, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnCurrentRoiChanged));
 
         public event PropertyChangedEventHandler PropertyChanged;
+        public event EventHandler<RoiCommittedEventArgs> RoiCommitted;
 
         public ImageSource Source
         {
@@ -148,7 +160,9 @@ namespace VisionMasterLite.Controls
                 _roiMode = mode;
                 _roiAnchorPoint = point;
                 _roiBeforeDrag = _activeRoi;
+                _isRoiEditing = true;
                 Cursor = mode == RoiInteractionMode.Move ? Cursors.SizeAll : Cursors.SizeNWSE;
+                UpdateRoiVisuals();
                 ViewportBorder.CaptureMouse();
                 e.Handled = true;
                 return;
@@ -199,6 +213,7 @@ namespace VisionMasterLite.Controls
             _roiMode = RoiInteractionMode.Draw;
             _roiAnchorPoint = e.GetPosition(ViewportBorder);
             _roiBeforeDrag = Rect.Empty;
+            _isRoiEditing = true;
             SetCurrentRoiInternal(new Rect(_roiAnchorPoint, _roiAnchorPoint));
             Cursor = Cursors.Cross;
             ViewportBorder.CaptureMouse();
@@ -298,11 +313,15 @@ namespace VisionMasterLite.Controls
             }
 
             _roiMode = RoiInteractionMode.None;
+            _isRoiEditing = false;
             Cursor = Cursors.Arrow;
             if (!_isPanning && ViewportBorder.IsMouseCaptured)
             {
                 ViewportBorder.ReleaseMouseCapture();
             }
+
+            UpdateRoiVisuals();
+            RaiseRoiCommitted();
         }
 
         private void ResetView()
@@ -330,14 +349,33 @@ namespace VisionMasterLite.Controls
             bool visible = !_activeRoi.IsEmpty && _activeRoi.Width > 0 && _activeRoi.Height > 0;
             Visibility roiVisibility = visible ? Visibility.Visible : Visibility.Collapsed;
             RoiRectangle.Visibility = roiVisibility;
-            TopLeftHandle.Visibility = roiVisibility;
-            TopRightHandle.Visibility = roiVisibility;
-            BottomLeftHandle.Visibility = roiVisibility;
-            BottomRightHandle.Visibility = roiVisibility;
 
             if (!visible)
             {
+                TopLeftHandle.Visibility = Visibility.Collapsed;
+                TopRightHandle.Visibility = Visibility.Collapsed;
+                BottomLeftHandle.Visibility = Visibility.Collapsed;
+                BottomRightHandle.Visibility = Visibility.Collapsed;
                 return;
+            }
+
+            bool showHandles = _isRoiEditing;
+            TopLeftHandle.Visibility = showHandles ? Visibility.Visible : Visibility.Collapsed;
+            TopRightHandle.Visibility = showHandles ? Visibility.Visible : Visibility.Collapsed;
+            BottomLeftHandle.Visibility = showHandles ? Visibility.Visible : Visibility.Collapsed;
+            BottomRightHandle.Visibility = showHandles ? Visibility.Visible : Visibility.Collapsed;
+
+            if (_isRoiEditing)
+            {
+                RoiRectangle.Stroke = Brushes.Red;
+                RoiRectangle.StrokeDashArray = null;
+                RoiRectangle.Opacity = 1.0;
+            }
+            else
+            {
+                RoiRectangle.Stroke = new SolidColorBrush(Color.FromArgb(180, 255, 0, 0));
+                RoiRectangle.StrokeDashArray = new DoubleCollection { 4, 2 };
+                RoiRectangle.Opacity = 0.75;
             }
 
             Canvas.SetLeft(RoiRectangle, _activeRoi.X);
@@ -453,6 +491,75 @@ namespace VisionMasterLite.Controls
             ResizeTopRight,
             ResizeBottomLeft,
             ResizeBottomRight
+        }
+
+        private void RaiseRoiCommitted()
+        {
+            Rect imageRoi = ConvertViewportRoiToImageRoi(_activeRoi);
+            RoiCommitted?.Invoke(this, new RoiCommittedEventArgs(imageRoi));
+        }
+
+        private Rect ConvertViewportRoiToImageRoi(Rect viewportRoi)
+        {
+            if (DisplayImage.Source == null || viewportRoi.IsEmpty || viewportRoi.Width <= 0 || viewportRoi.Height <= 0)
+            {
+                return Rect.Empty;
+            }
+
+            double sourceWidth = DisplayImage.Source.Width;
+            double sourceHeight = DisplayImage.Source.Height;
+            if (sourceWidth <= 0 || sourceHeight <= 0)
+            {
+                return Rect.Empty;
+            }
+
+            Point topLeft = ConvertViewportPointToImagePoint(viewportRoi.TopLeft, sourceWidth, sourceHeight);
+            Point bottomRight = ConvertViewportPointToImagePoint(viewportRoi.BottomRight, sourceWidth, sourceHeight);
+            Rect imageRoi = NormalizeRect(new Rect(topLeft, bottomRight));
+
+            imageRoi.X = Clamp(imageRoi.X, 0, sourceWidth);
+            imageRoi.Y = Clamp(imageRoi.Y, 0, sourceHeight);
+            imageRoi.Width = Clamp(imageRoi.Width, 0, sourceWidth - imageRoi.X);
+            imageRoi.Height = Clamp(imageRoi.Height, 0, sourceHeight - imageRoi.Y);
+            return imageRoi;
+        }
+
+        private Point ConvertViewportPointToImagePoint(Point viewportPoint, double sourceWidth, double sourceHeight)
+        {
+            double preTransformX = (viewportPoint.X - PanTransform.X) / _currentScale;
+            double preTransformY = (viewportPoint.Y - PanTransform.Y) / _currentScale;
+
+            double controlWidth = DisplayImage.ActualWidth;
+            double controlHeight = DisplayImage.ActualHeight;
+            if (controlWidth <= 0 || controlHeight <= 0)
+            {
+                return new Point(0, 0);
+            }
+
+            double fitScale = Math.Min(controlWidth / sourceWidth, controlHeight / sourceHeight);
+            double drawnWidth = sourceWidth * fitScale;
+            double drawnHeight = sourceHeight * fitScale;
+            double offsetX = (controlWidth - drawnWidth) / 2.0;
+            double offsetY = (controlHeight - drawnHeight) / 2.0;
+
+            double imageX = (preTransformX - offsetX) / fitScale;
+            double imageY = (preTransformY - offsetY) / fitScale;
+            return new Point(imageX, imageY);
+        }
+
+        private static double Clamp(double value, double min, double max)
+        {
+            if (value < min)
+            {
+                return min;
+            }
+
+            if (value > max)
+            {
+                return max;
+            }
+
+            return value;
         }
     }
 }

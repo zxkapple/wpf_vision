@@ -12,8 +12,8 @@ namespace VisionMasterLite.Operators
 
         private int _x;
         private int _y;
-        private int _width = 100;
-        private int _height = 100;
+        private int _width;
+        private int _height;
 
         public int X
         {
@@ -79,9 +79,17 @@ namespace VisionMasterLite.Operators
                 throw new InvalidOperationException("输入图像为空，无法进行 ROI 裁剪。");
             }
 
+            OutputPort outputPort = Outputs.Find(port => port != null && port.Name == RoiImageOutputPortName);
+            if (outputPort == null)
+            {
+                throw new InvalidOperationException($"未找到输出端口: {RoiImageOutputPortName}");
+            }
+
+            // 默认行为：未配置 ROI 时直通原图，避免首次运行被 0,0,100,100 误裁剪。
             if (Width <= 0 || Height <= 0)
             {
-                throw new InvalidOperationException("ROI 的 Width 和 Height 必须大于 0。");
+                UpdateOutput(outputPort, inputImage.Clone());
+                return;
             }
 
             if (X < 0 || Y < 0)
@@ -93,12 +101,6 @@ namespace VisionMasterLite.Operators
             {
                 throw new InvalidOperationException(
                     $"ROI 超出图像边界。图像大小: {inputImage.Width}x{inputImage.Height}, ROI: ({X}, {Y}, {Width}, {Height})");
-            }
-
-            OutputPort outputPort = Outputs.Find(port => port != null && port.Name == RoiImageOutputPortName);
-            if (outputPort == null)
-            {
-                throw new InvalidOperationException($"未找到输出端口: {RoiImageOutputPortName}");
             }
 
             Mat roiImage;
@@ -115,12 +117,17 @@ namespace VisionMasterLite.Operators
                 throw new InvalidOperationException("ROI 裁剪失败。", ex);
             }
 
+            UpdateOutput(outputPort, roiImage);
+        }
+
+        private static void UpdateOutput(OutputPort outputPort, Mat newImage)
+        {
             if (outputPort.Data is Mat oldRoiImage)
             {
                 oldRoiImage.Dispose();
             }
 
-            outputPort.Data = roiImage;
+            outputPort.Data = newImage;
         }
     }
 }
