@@ -5,8 +5,10 @@ using System.Windows.Shapes;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using Microsoft.Win32;
 using VisionMasterLite.Controls;
 using VisionMasterLite.Models;
+using VisionMasterLite.Operators;
 using VisionMasterLite.ViewModels;
 
 namespace WpfApp1
@@ -90,6 +92,7 @@ namespace WpfApp1
                 Data = op
             };
             node.PortClicked += OperatorNode_PortClicked;
+            node.PreviewMouseLeftButtonDown += Node_PreviewMouseLeftButtonDown;
             node.MouseMove += Node_MouseMove;
 
             Point dropPosition = e.GetPosition(canvas);
@@ -99,7 +102,45 @@ namespace WpfApp1
 
             _viewModel.Nodes.Add(op);
             _nodeMap[op.Id] = node;
+            _viewModel.SelectedOperator = op;
             RefreshConnectionPaths();
+        }
+
+        private void FlowCanvas_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.OriginalSource == FlowCanvas)
+            {
+                _viewModel.SelectedOperator = null;
+            }
+        }
+
+        private void Node_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is OperatorNode node)
+            {
+                _viewModel.SelectedOperator = node.Data;
+            }
+        }
+
+        private void BrowseImagePathButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (!(_viewModel.SelectedOperator is ImageReadOperator imageReadOperator))
+            {
+                return;
+            }
+
+            OpenFileDialog dialog = new OpenFileDialog
+            {
+                Title = "选择图像文件",
+                Filter = "图像文件|*.bmp;*.jpg;*.jpeg;*.png;*.tif;*.tiff|所有文件|*.*",
+                CheckFileExists = true,
+                Multiselect = false
+            };
+
+            if (dialog.ShowDialog(this) == true)
+            {
+                imageReadOperator.FilePath = dialog.FileName;
+            }
         }
 
         private void FlowCanvas_MouseMove(object sender, MouseEventArgs e)
@@ -282,6 +323,16 @@ namespace WpfApp1
 
         private OperatorBase CreateOperator(string operatorName)
         {
+            if (string.Equals(operatorName, "图像读取", StringComparison.Ordinal))
+            {
+                return new ImageReadOperator();
+            }
+
+            if (string.Equals(operatorName, "图像显示", StringComparison.Ordinal))
+            {
+                return new ImageShowOperator();
+            }
+
             CanvasOperator op = new CanvasOperator
             {
                 Name = operatorName,
