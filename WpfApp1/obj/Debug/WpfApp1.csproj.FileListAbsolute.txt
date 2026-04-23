@@ -100,3 +100,5 @@ D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\WpfApp1.exe
 D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\WpfApp1.pdb
 D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\GeneratedInternalTypeHelper.g.cs
 D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\WpfApp1_MarkupCompile.lref
+D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\Controls\ImageDisplayControl.baml
+D:\my_wpf\wpf_vision\WpfApp1\obj\Debug\Controls\ImageDisplayControl.g.cs

@@ -58,23 +58,28 @@ namespace VisionMasterLite.Operators
                 throw new InvalidOperationException("Mat 转换为 BitmapSource 失败。", ex);
             }
 
-            if (!(Application.Current?.MainWindow?.DataContext is MainViewModel viewModel))
+            Application app = Application.Current;
+            if (app == null)
+            {
+                throw new InvalidOperationException("当前应用程序上下文不可用，无法显示图像。");
+            }
+
+            MainViewModel viewModel = null;
+            app.Dispatcher.Invoke(() =>
+            {
+                viewModel = app.MainWindow?.DataContext as MainViewModel;
+            });
+
+            if (viewModel == null)
             {
                 throw new InvalidOperationException("主窗口 DataContext 不是 MainViewModel，无法显示图像。");
             }
 
-            if (Application.Current.Dispatcher.CheckAccess())
+            app.Dispatcher.BeginInvoke(new Action(() =>
             {
                 viewModel.DisplayImage = bitmapSource;
                 viewModel.DisplayImageInfo = $"{image.Width} x {image.Height}";
-                return;
-            }
-
-            Application.Current.Dispatcher.Invoke(() =>
-            {
-                viewModel.DisplayImage = bitmapSource;
-                viewModel.DisplayImageInfo = $"{image.Width} x {image.Height}";
-            });
+            }));
         }
     }
 }

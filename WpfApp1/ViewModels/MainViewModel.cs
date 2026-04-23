@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Input;
@@ -43,11 +44,11 @@ namespace VisionMasterLite.ViewModels
         {
             Nodes = new ObservableCollection<OperatorBase>();
             Connections = new ObservableCollection<Connection>();
-            RunCommand = new RelayCommand(RunProcess);
+            RunCommand = new AsyncRelayCommand(RunProcessAsync);
             ClearDisplayCommand = new RelayCommand(ClearDisplay);
         }
 
-        private void RunProcess()
+        private async Task RunProcessAsync()
         {
             try
             {
@@ -58,7 +59,7 @@ namespace VisionMasterLite.ViewModels
                 };
 
                 ProcessEngine engine = new ProcessEngine();
-                engine.Execute(processFlow);
+                await Task.Run(() => engine.Execute(processFlow));
             }
             catch (Exception ex)
             {
